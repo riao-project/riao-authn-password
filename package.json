@@ -1,6 +1,6 @@
 {
 	"name": "@riao/authn-password",
-	"version": "3.0.0",
+	"version": "4.0.0",
 	"description": "Password driver for Riao",
 	"private": "true",
 	"typescript-template": {
