@@ -264,7 +264,7 @@ describe('Authentication - Password', () => {
 		await auth.passwordsRepo.update({
 			where: { id: passwordRecord.id },
 			set: {
-				deactivate_timestamp: new Date(),
+				deactivated_at: new Date(),
 			},
 		});
 

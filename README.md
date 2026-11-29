@@ -121,8 +121,8 @@ interface Password {
   id?: string;
   principal_id: string;      // Foreign key to principal
   password_hash: string;      // Bcrypt hashed password
-  deactivate_timestamp?: string;
-  create_timestamp?: string;
+  deactivated_at?: string;
+  created_at?: string;
 }
 ```
 
