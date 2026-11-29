@@ -38,7 +38,7 @@ export abstract class PasswordAuthentication<
 	}
 
 	public override async createPrincipal(
-		principal: Omit<TPrincipal, 'id' | 'create_timestamp'> & {
+		principal: Omit<TPrincipal, 'id' | 'created_at'> & {
 			password: string;
 		}
 	): Promise<DatabaseRecordId> {
@@ -95,8 +95,8 @@ export abstract class PasswordAuthentication<
 		}
 
 		const passwordRecord = await this.passwordsRepo.findOne({
-			where: { principal_id: principal.id, deactivate_timestamp: null },
-			orderBy: { create_timestamp: 'DESC' },
+			where: { principal_id: principal.id, deactivated_at: null },
+			orderBy: { created_at: 'DESC' },
 		});
 
 		if (!passwordRecord) {
@@ -191,10 +191,10 @@ export abstract class PasswordAuthentication<
 		principalId: DatabaseRecordId
 	): Promise<void> {
 		await this.passwordsRepo.update({
-			set: { deactivate_timestamp: new Date() },
+			set: { deactivated_at: new Date() },
 			where: {
 				principal_id: principalId as string,
-				deactivate_timestamp: null,
+				deactivated_at: null,
 			},
 		});
 	}

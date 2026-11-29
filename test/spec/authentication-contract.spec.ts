@@ -26,7 +26,7 @@ describe('Password authentication contract', () => {
 		});
 		principal = {
 			id: 'user', login: 'user', name: 'User', type: 'user',
-			create_timestamp: new Date(),
+			created_at: new Date(),
 		};
 		spyOn(auth, 'findActivePrincipal').and.resolveTo(principal);
 		repo.findOne.and.resolveTo({

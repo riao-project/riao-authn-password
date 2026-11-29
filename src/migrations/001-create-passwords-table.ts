@@ -23,7 +23,7 @@ export class CreatePasswordsTable extends Migration {
 				{ ...PasswordColumn, name: 'password_hash' },
 				CreateTimestampColumn,
 				{
-					name: 'deactivate_timestamp',
+					name: 'deactivated_at',
 					type: ColumnType.TIMESTAMP,
 					required: false,
 				},
